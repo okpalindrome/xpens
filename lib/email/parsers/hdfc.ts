@@ -24,7 +24,7 @@ export function parseHDFCEmail(
   if (!amountMatch) return null;
 
   // "towards VPA Q091387852@ybl (SATHISH POOJARY)"
-  const receiverMatch = text.match(/towards?\s+VPA\s+([\w.@-]+)/i);
+  const receiverMatch = text.match(/towards?\s+VPA\s+\S+\s+\((.*?)\)\s+on\s+\d{2}-\d{2}-\d{2,4}/i);
 
   // "account ending 4141" or legacy "a/c XXXX4141"
   const sourceMatch =
